@@ -16,14 +16,18 @@
 | environments.
 |
 */
-if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != 'off') {
-
-    $ht = "https://";
+if (isset($_SERVER['HTTP_HOST']))
+{
+    if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != 'off') {
+        $ht = "https://";
+    } else {
+        $ht = "http://";
+    }
+    $config['base_url'] = $ht.$_SERVER['HTTP_HOST'];
+    $config['base_url'] .= preg_replace('@/+$@','',dirname($_SERVER['SCRIPT_NAME'])).'/';
 } else {
-	$ht = "http://";
+    $config['base_url'] = 'http://localhost:8080/';
 }
-$config['base_url'] = $ht.$_SERVER['HTTP_HOST'];
-$config['base_url'] .= preg_replace('@/+$@','',dirname($_SERVER['SCRIPT_NAME'])).'/'; 
 
 
 /*
